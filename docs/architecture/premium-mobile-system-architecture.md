@@ -1,14 +1,14 @@
-# Premium Mobile — System Architecture
+# Financial OS Companion — System Architecture
 
-**Status:** Approved — Gate A revision 2 and owner approval complete
-**Date:** August 15, 2026
+**Status:** Approved Gate A baseline; desktop-first amendment accepted
+**Date:** August 18, 2026
 **Owner:** Yemane
-**Scope:** Separate premium-mobile product only
+**Scope:** Separate Financial OS companion, Supabase/Plaid domains, and Actual projection boundary
 **Research source:** `research/architecture_runs/2026-08-15-premium-mobile-v1/OPUS-ARCHITECTURE-PROPOSAL.md`
 
 ## 1. Decision
 
-Build one Angular/Capacitor application that uses the same Firebase identity to
+Retain one Angular/Capacitor companion that uses the same Firebase identity to
 call two independent HTTPS backends:
 
 1. the existing receipt API, unchanged and authoritative for receipt evidence;
@@ -17,6 +17,12 @@ call two independent HTTPS backends:
 
 The systems are not joined directly, migrated, replicated, or dual-written. V1
 has no LLM-dependent path and no green/yellow/red guidance.
+
+Use Actual Budget as the owner's laptop ledger, budgeting engine, and primary
+desktop interface. A narrow local Node bridge reads owner-authorized Plaid source
+facts from Supabase and projects posted transactions into Actual through the
+official `@actual-app/api` package. Actual is not a source of Plaid synchronization
+truth, and the bridge never receives receipt images, text, or signed capabilities.
 
 ## 2. Trust and deployment shape
 
@@ -29,6 +35,9 @@ Angular/Capacitor owner client
                                   |-- short-lived Hosted Link sessions
                                   |-- server-only Plaid credentials
                                   `-- Plaid API / Hosted Link
+
+Supabase owner data -- authenticated read --> local Actual bridge
+local Actual bridge -- official Node API --> Actual Budget desktop/server
 ```
 
 The existing receipt collector remains operational if the premium app or
@@ -118,6 +127,28 @@ inferences, owner labels, and future guidance remain distinguishable.
 
 ## 6. Delivery gates
 
+### PP-1 — Desktop-first transaction spine
+
+- PP-1A adds credential-free local schema and atomic synthetic synchronization
+  tests only.
+- PP-1B adds owner-bound Plaid Sandbox public-token exchange, Vault storage,
+  `/transactions/sync`, sync health, and disconnect under a separate packet.
+- Only posted transactions are eligible for the first Actual projection. Pending
+  facts remain visible in Financial OS and resolve through Plaid's lifecycle.
+
+### Actual projection boundary
+
+- The bridge runs locally on the owner's laptop and uses a private writable data
+  directory required by `@actual-app/api`.
+- It maps Plaid account IDs to explicit Actual account IDs.
+- It uses stable provider-derived imported IDs and dry-run/manual execution before
+  any schedule is enabled.
+- Actual's built-in bank sync stays disabled for Plaid-projected accounts.
+- Supabase stores projection status and opaque Actual identifiers only when a
+  later packet requires them; it does not store the Actual password or budget
+  encryption material.
+- Actual MCP is a later read-only consumer, not part of transaction ingestion.
+
 ### PM-0A — Hosted authorization and browser/session proof
 
 Executable on the current host after owner approval and Sandbox authority:
@@ -161,4 +192,5 @@ collector or its frozen contracts.
 ## 9. Approval
 
 **Owner approval:** Yemane, August 15, 2026
-**Approved implementation boundary:** PM-0A only under the approved Slice 0 packet; PM-0B remains deferred pending its native toolchain/device lane
+**Desktop-first amendment approval:** Yemane, August 18, 2026
+**Approved implementation boundary:** PM-0A remains complete under its Slice 0 packet; PP-1A is authorized under `personal-production-slice-1a-transaction-spine-schema.md`; PM-0B remains deferred pending its native toolchain/device lane

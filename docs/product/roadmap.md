@@ -3,7 +3,7 @@
 **Status:** Approved sequencing baseline
 **Owner:** Yemane
 **Created:** August 12, 2026
-**Last updated:** August 16, 2026
+**Last updated:** August 18, 2026
 
 ## 1. Purpose
 
@@ -23,6 +23,28 @@ The roadmap is model-agnostic and outcome-oriented. Sprint numbers describe sequ
 8. A sprint exit requires evidence against its acceptance criteria, not merely completed code.
 
 ## 3. Capability sequence
+
+### Personal-production fast path — Actual desktop plus Financial OS companion
+
+**Status:** Owner accepted the desktop-first direction on August 18, 2026. The
+existing receipt collector remains the production phone capture path. Native
+premium-mobile completion and reflection no longer block the first useful laptop
+workflow.
+
+| Slice | Observable outcome | Gate |
+|---|---|---|
+| PP-0 — Verified checkpoint and direction | The receipt adapter is preserved at a tested commit and the Actual/Supabase/receipt authority boundaries are canonical | Existing receipt tests and explicit owner decision |
+| PP-1A — Transaction-spine schema | Synthetic Plaid Items, accounts, added/modified/removed transactions, and final cursors persist atomically with owner isolation and Vault references only | Local database tests; no credentials or live data |
+| PP-1B — Plaid Sandbox ingestion | One owner-bound Sandbox Item exchanges server-side, synchronizes incrementally, exposes sync health, and disconnects without leaking credentials | Edge-function tests, Vault/grant proof, replay and failure injection |
+| PP-2 — Actual bridge | A local bridge dry-runs and imports posted synthetic Plaid transactions once into a mapped Actual account | Official Actual API, stable imported IDs, backup, and observable manual fallback |
+| PP-3 — Receipt matching | The laptop companion proposes deterministic receipt/transaction candidates and preserves confirm/reject/unresolved decisions | Exact-money, date, merchant, provenance, and regeneration tests |
+| PP-4 — Personal live acceptance | Authorized Trial/live bank data reaches Actual without unexplained duplicates while phone receipt capture and matching continue | Explicit live-data authority, backup/restore, disconnect, export, and deletion evidence |
+| PP-5 — Read-only assistant | The community Actual MCP server answers grounded questions through an allowlisted read-only surface | Stable reconciled ledger, local transport, prompt-injection and action-denial tests |
+
+This fast path reorders existing premium capabilities; it does not create a third
+product or weaken the premium security addendum. PM-0B and private native
+distribution remain valuable companion work but are no longer release gates for
+personal laptop production.
 
 ### Parallel product track — Premium mobile application
 

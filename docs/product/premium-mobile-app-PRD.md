@@ -1,14 +1,34 @@
-# Financial OS Premium Mobile Application — PRD v1
+# Financial OS Companion Application — PRD v1
 
-**Status:** Architecture briefing baseline — owner direction captured 2026-08-15
+**Status:** Desktop-first amendment accepted 2026-08-18
 **Owner:** Yemane
-**Product scope:** New greenfield mobile application
+**Product scope:** Private Financial OS companion around Actual Budget, with the existing Angular/Capacitor client retained
 **Existing receipt collector:** Separate operating product; retained unchanged
 **Implementation authorization:** Not granted by this document alone
 
+## 0. Desktop-first personal-production amendment
+
+The minimum personal release uses Actual Budget as the owner's laptop ledger,
+budgeting engine, and primary desktop interface. Financial OS supplies only the
+missing integration and evidence capabilities: Plaid synchronization, receipt
+matching, provenance, and later reflection.
+
+- The existing phone receipt collector continues as the capture experience.
+- Supabase remains authoritative for Plaid source facts and synchronization state.
+- Actual is authoritative for budget structure, categories, and the reconciled
+  working ledger.
+- A narrow local bridge projects posted transactions into Actual through the
+  official Node API. It does not turn Actual into a second source of Plaid truth.
+- The Angular/Capacitor app becomes a companion surface. Web/laptop use is the
+  first delivery path; native completion is no longer a prerequisite for personal
+  laptop production.
+- A new Electron, Tauri, or other desktop shell is outside the first release.
+- Actual MCP is deferred until the deterministic ledger is stable and begins
+  read-only.
+
 ## 1. Product statement
 
-Build a private, premium, downloadable personal finance application that combines
+Build a private personal-finance companion that combines
 live bank transactions, item-level receipt evidence, and lightweight personal
 feedback so the owner can understand which purchases serve their life and which
 do not.
@@ -37,7 +57,9 @@ The working receipt collector remains an independent production system.
 - V1 has one owner and no public registration.
 - Optimization target: get a useful build into the owner's hands as quickly as
   possible, then polish through daily use.
-- First delivery channel: private development/TestFlight-style distribution.
+- First delivery channel: Actual Budget on the laptop plus the private companion
+  web experience.
+- Native iOS/Android distribution remains a later companion-delivery path.
 - Next distribution stage: unlisted or otherwise controlled friends-and-family
   access for feedback.
 - Public multi-user launch is a later product decision, not a v1 requirement.
@@ -46,11 +68,12 @@ The working receipt collector remains an independent production system.
 
 V1 succeeds when the owner can:
 
-1. Authenticate from the downloadable mobile application.
+1. Authenticate from the private Financial OS companion.
 2. Connect primary bank and credit-card accounts through Plaid.
 3. Import available historical and current transactions without unexplained
    duplication.
-4. See a calm, useful summary of spending and recent activity.
+4. Use Actual Budget as the daily laptop budget and see a calm Financial OS
+   summary of spending, recent activity, and evidence status.
 5. See item-level receipt evidence from the existing receipt service where it is
    available.
 6. Confirm or reject receipt-to-transaction matches.
@@ -224,6 +247,19 @@ It never directly changes financial truth or calculates authoritative amounts.
 
 ## 10. Technology direction
 
+### Desktop ledger
+
+- Actual Budget is the selected laptop ledger, budgeting engine, and primary
+  desktop interface.
+- The official `@actual-app/api` package is the supported programmatic boundary;
+  Actual does not expose a general REST API.
+- A local bridge imports only posted Plaid transactions in the first personal
+  release and uses stable imported identifiers for deduplication.
+- Actual's own bank sync is not enabled for accounts projected from Plaid.
+- Receipt content is not copied into Actual as an authoritative store. Opaque
+  references or human-readable notes may be added later only under a bounded
+  packet.
+
 ### Mobile client
 
 - Angular and TypeScript.
@@ -321,6 +357,8 @@ The first useful owner build must demonstrate:
 - Full cross-retailer product catalog normalization
 - Social feeds, streaks, leaderboards, or addiction-oriented engagement
 - Production MCP/action exposure
+- A new custom desktop shell before the Actual-based workflow proves a need
+- A second ledger beside Actual Budget
 
 ## 16. Delivery order
 
@@ -328,11 +366,13 @@ The first useful owner build must demonstrate:
 2. Produce one architecture decision and bounded implementation slices.
 3. Prove the Angular/Capacitor device shell and Supabase owner boundary with
    synthetic data.
-4. Implement Plaid Sandbox ingestion and transaction activity.
-5. Add the receipt API adapter and match candidates.
-6. Add the reflection flow and home awareness surface.
+4. Implement the Plaid Sandbox transaction spine and transaction activity.
+5. Project posted transactions into Actual through a local, observable bridge.
+6. Add the receipt API adapter and match candidates.
 7. Move to Plaid Trial/live owner acceptance when provider access is enabled.
-8. Polish and distribute the private owner build; then prepare controlled
+8. Add the reflection flow and home awareness surface after the daily ledger and
+   matching workflow are stable.
+9. Polish and distribute the private owner build; then prepare controlled
    friends-and-family feedback.
 
 These are delivery gates, not separate long planning phases. Documentation should

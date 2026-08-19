@@ -4,7 +4,7 @@
 **Owner:** Yemane
 **Maintainer:** Codex operating lead
 **Created:** August 13, 2026
-**Last updated:** August 16, 2026
+**Last updated:** August 18, 2026
 
 ## 1. How to use this register
 
@@ -20,11 +20,32 @@ Status values:
 
 ## 2. Accepted decisions
 
+### DT-DEC-007 — Actual Budget is the desktop ledger and Financial OS is the companion layer
+
+| Field | Decision |
+|---|---|
+| Status | `Accepted — PP-1A credential-free Sandbox transaction-spine work authorized` |
+| Decision date | August 18, 2026 |
+| Decision owner | Yemane |
+| Immediate objective | Reach a minimum personal-production workflow on the owner's laptop as quickly as possible while the existing phone receipt collector continues operating unchanged. |
+| Desktop direction | Use Actual Budget as the primary laptop ledger, budgeting engine, and everyday desktop interface. Do not build a second desktop shell for the first personal release. |
+| Companion direction | Retain the Angular/Capacitor application as a web-first Financial OS companion for Plaid connection status, transaction evidence, receipt matching, and later reflection. Native packaging remains useful but does not block laptop production. |
+| Data authority | The receipt service remains authoritative for receipt evidence; Plaid-derived source facts and synchronization state remain in Supabase; Actual is authoritative for the owner's budget, categories, and reconciled working ledger; Financial OS owns cross-system identifiers, match decisions, and reflection evidence. |
+| Integration direction | A narrow local Node bridge will project posted Plaid transactions into Actual through the official `@actual-app/api` package using stable imported identifiers and dry-run/manual execution before scheduling. Actual is not treated as an HTTP API. |
+| Pending policy | Pending Plaid transactions remain visible as source facts in Financial OS but are not projected into Actual in the first personal release. Only posted transactions are imported, avoiding pending-to-posted duplication in the budget ledger. |
+| Open-source reuse | Adopt Actual Budget; evaluate the community Actual MCP server only after the ledger is stable and begin with read-only tools. Receipt Wrangler and Accountant24 are reference implementations, not additional deployed ledgers or receipt systems. |
+| First implementation slice | `docs/implementation/execution-packets/personal-production-slice-1a-transaction-spine-schema.md` |
+
+This decision amends DT-DEC-005 only where it prioritized a downloadable mobile
+application and native delivery ahead of laptop use. It preserves DT-DEC-005's
+receipt separation, Firebase identity, Supabase/Plaid boundary, single-owner
+scope, deterministic calculations, and no-money-movement controls.
+
 ### DT-DEC-005 — Premium mobile application is a separate product track
 
 | Field | Decision |
 |---|---|
-| Status | `Accepted — PM-0A complete; PM-0B blocked; synthetic PM-1A authorized in parallel` |
+| Status | `Accepted — amended by DT-DEC-007 for desktop-first delivery priority` |
 | Decision date | August 15, 2026 |
 | Decision owner | Yemane |
 | Product boundary | Build a new private premium mobile application alongside the operating receipt collector. The receipt collector continues unchanged and remains authoritative for receipt evidence. |

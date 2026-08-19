@@ -1,20 +1,21 @@
-# Premium Mobile — Current Status
+# Financial OS Companion — Current Status
 
-**Snapshot:** August 16, 2026
+**Snapshot:** August 18, 2026
 **Owner:** Yemane
 **Operating lead:** Codex
-**Phase:** PM-0A complete; PM-0B blocked; PM-1A synthetic experience implemented; premium receipt adapter in local verification
+**Phase:** Desktop-first direction accepted; PP-1A transaction spine locally verified; PM-0B paused
 **Working branch:** `codex/premium-mobile-bootstrap`
-**Implementation base:** `origin/main` at `94ba2c4`
+**Implementation checkpoint:** `1846b61` (premium receipt adapter)
 **Operating receipt collector:** Unchanged and continuing independently
 
 ## Current outcome
 
-PM-0A is complete. PM-0B builds on current iOS and Android toolchains, but its
-latest Android emulator run received the callback and rejected it under the local
-return policy; real HTTPS association and real-iPhone evidence also remain open.
-The owner stopped the debugging loop and authorized PM-1A in parallel. The app now
-has a real synthetic Home, Activity, and Reflect product experience.
+The owner accepted a desktop-first personal-production direction on August 18:
+Actual Budget will be the laptop ledger, budget engine, and desktop UI; the
+existing phone receipt collector remains unchanged; Supabase will hold Plaid
+source facts; and a narrow local bridge will later project posted transactions
+into Actual. PP-1A now provides the credential-free, owner-isolated transaction
+spine required before a Plaid Sandbox sync worker can be added.
 
 ## Completed
 
@@ -99,15 +100,30 @@ has a real synthetic Home, Activity, and Reflect product experience.
 - Verified the empty and synthetic-photo draft experiences at 390 × 844;
   mobile lint, type checking, 23 tests, production build, bundle scan, and
   private-data scan pass
+- Checkpointed the complete premium receipt adapter at `1846b61` before changing
+  the product direction or transaction data model
+- Recorded DT-DEC-007: Actual Budget is the desktop ledger/UI, the existing app
+  is the companion, Supabase is the Plaid source-fact boundary, and Financial OS
+  owns matching and feedback
+- Added PP-1A's private Plaid Item/account state, Vault-only access-token
+  references, owner-scoped transaction facts, and an atomic complete-batch sync
+  function with stale-cursor protection
+- Rebuilt the local Supabase database from a blank state and passed 114 database
+  assertions: 26 owner-authorization, 34 Hosted Link, and 54 transaction-spine
+  checks; database lint, targeted secret scan, repository private-data scan,
+  generated-bundle credential scan, and whitespace validation also pass
 
-## In progress
+## In progress / next implementation boundary
 
-- PM-0B Android callback policy correction, intentionally paused after the latest
-  native run received the callback but rejected it under local policy
-- Owner-controlled HTTPS Universal/App Link selection and provider association
-- Real-iPhone and Android-emulator Hosted Link return verification
-- Private runtime injection, exact premium-client origin/CORS authorization, and
-  authenticated real receipt API acceptance for the premium capture adapter
+- PP-1B: a server-only Plaid Sandbox exchange and `/transactions/sync` worker
+  that submits only complete pages to the verified database function
+- PP-2: a local Node bridge using the official `@actual-app/api`, with explicit
+  account mapping and posted-only idempotent imports
+- PP-3: deterministic receipt-to-posted-transaction matching and review
+- Private runtime injection and authenticated real receipt API acceptance for
+  the already-checkpointed premium capture adapter
+- PM-0B native callback correction remains intentionally paused; web-first use
+  is not blocked by it
 
 ## Blockers and permissions
 
@@ -124,33 +140,35 @@ has a real synthetic Home, Activity, and Reflect product experience.
 | Owner-controlled HTTPS Universal/App Link | Institution OAuth return and native mode | Exact host and platform association still required; no placeholder committed |
 | Claude Google reauthentication | Preferred implementation lead/independent Claude review | Blocked by provider reauthentication; alternative Codex agents remain available |
 
-No Plaid Trial/live access, real bank connection, production deployment, or
-receipt-system change is authorized in PM-0.
+No Plaid Trial/live access, real bank connection, production deployment, cloud
+schema push, Actual mutation, or receipt-system change occurred in PP-1A.
 
 ## Next three actions
 
-1. Review and accept the PM-1A product experience on the open local preview.
-2. Configure one owner-controlled HTTPS host with Apple and Android association,
-   register it with Plaid, and switch the Sandbox function to native mode.
-3. Correct the bounded callback policy and run success, cancel, interruption,
-   resume, and privacy checks on a real iPhone
-   and Android emulator; do not call PM-0 complete before both pass.
+1. Implement PP-1B against Plaid Sandbox only: token exchange, paginated sync,
+   cursor-mutation restart, and privacy-safe structured errors.
+2. Confirm Actual server access and add the local posted-only import bridge with
+   one explicitly mapped synthetic account before any real financial data.
+3. Connect the frozen receipt adapter privately, then add deterministic matching
+   and a small review surface; keep native callback work off the critical path.
 
 ## Active canonical artifacts
 
 - `docs/product/premium-mobile-app-PRD.md`
-- `docs/product/open-items-and-decisions.md` — DT-DEC-005/006
+- `docs/product/open-items-and-decisions.md` — DT-DEC-005/006/007
 - `docs/security/premium-mobile-control-addendum.md`
 - `docs/security/premium-mobile-threat-model.md`
 - `docs/architecture/premium-mobile-system-architecture.md`
 - `research/architecture_runs/2026-08-15-premium-mobile-v1/OPUS-ARCHITECTURE-PROPOSAL.md`
 - `research/architecture_runs/2026-08-15-premium-mobile-v1/CODEX-ARCHITECTURE-GATE-REVIEW.md`
 - `docs/implementation/execution-packets/premium-mobile-slice-0-auth-plaid-spike.md`
+- `docs/implementation/execution-packets/personal-production-slice-1a-transaction-spine-schema.md`
+- `docs/implementation/evidence/personal-production-pp1a-transaction-spine-2026-08-18.md`
 
 ## Last known-good definition
 
-For the receipt product, `origin/main` remains the production baseline. For the
-premium-mobile track, `5b2d8c1` remains the first credential-free shell
-baseline. PM-0A now has complete server/browser evidence; Slice 0 will establish
-its complete known-good tag only after the separate PM-0B native acceptance rows
-pass.
+For the receipt product, `origin/main` remains the production baseline and was
+not changed. For the companion track, `1846b61` is the receipt-adapter checkpoint.
+PP-1A is the current locally verified data-foundation state; it is not a hosted
+or live-bank release and will receive its commit reference after this evidence
+set is checkpointed.
