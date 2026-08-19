@@ -44,6 +44,18 @@
           <span class="callout-arrow" aria-hidden="true">→</span>
         </button>
 
+        <button class="capture-callout" type="button" (click)="setView('capture')">
+          <span class="capture-callout-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2h7.2l1.4 2h3v10H4v-10Zm8 7a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"/></svg>
+          </span>
+          <span>
+            <span class="callout-label">Keep building your history</span>
+            <strong>Capture a receipt</strong>
+            <span>Photograph, save, and keep moving</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </button>
+
         <section class="section-block" aria-labelledby="recent-heading">
           <div class="section-title-row">
             <div>
@@ -70,6 +82,121 @@
               </article>
             }
           </div>
+        </section>
+      </section>
+    }
+
+    @if (currentView() === 'capture') {
+      <section class="screen capture-screen" aria-labelledby="capture-heading">
+        <div class="screen-heading split-heading">
+          <div>
+            <p class="kicker">Private receipt capture</p>
+            <h1 id="capture-heading">Save the evidence.</h1>
+          </div>
+          <button class="receipt-refresh" type="button" (click)="loadRecentReceipts()" aria-label="Refresh recent receipts">↻</button>
+        </div>
+
+        @if (receiptPhotos().length === 0) {
+          <article class="capture-card">
+            <span class="capture-camera" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2h7.2l1.4 2h3v10H4v-10Zm8 7a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"/></svg>
+            </span>
+            <h2>Photograph your receipt</h2>
+            <p>One clear photo is fastest. Add overlapping photos for a long receipt.</p>
+            <button class="capture-primary" type="button" (click)="cameraInput.click()">Open camera</button>
+            <button class="capture-secondary" type="button" (click)="libraryInput.click()">Choose from photos</button>
+          </article>
+        } @else {
+          <article class="receipt-draft-card">
+            <div class="draft-heading">
+              <div>
+                <p class="section-kicker">Ready to save</p>
+                <h2>{{ receiptPhotos().length }} {{ receiptPhotos().length === 1 ? 'photo' : 'photos' }}</h2>
+              </div>
+              <button type="button" (click)="resetReceiptDraft()">Clear</button>
+            </div>
+
+            <div class="receipt-photo-strip" role="list" aria-label="Receipt photos in upload order">
+              @for (photo of receiptPhotos(); track photo.id; let index = $index) {
+                <div class="receipt-photo" role="listitem">
+                  @if (canPreviewReceipt(photo.file)) {
+                    <img [src]="photo.objectUrl" [alt]="'Receipt photo ' + (index + 1)" />
+                  } @else {
+                    <span class="heic-preview">HEIC<br />ready</span>
+                  }
+                  <span class="photo-order">{{ index + 1 }}</span>
+                  <button type="button" (click)="removeReceiptPhoto(photo.id)" [attr.aria-label]="'Remove receipt photo ' + (index + 1)">×</button>
+                </div>
+              }
+              @if (receiptPhotos().length < 10) {
+                <button class="add-photo" type="button" (click)="libraryInput.click()" aria-label="Add another receipt photo">+</button>
+              }
+            </div>
+
+            @if (receiptSubmitState() === 'uploading' || receiptSubmitState() === 'finalizing') {
+              <div class="receipt-progress" role="status">
+                <span [style.width.%]="receiptUploadProgress()"></span>
+              </div>
+              <p class="receipt-progress-copy">{{ receiptSubmitState() === 'finalizing' ? 'Verifying your receipt…' : 'Uploading securely…' }}</p>
+            }
+
+            <button
+              class="capture-primary"
+              type="button"
+              [disabled]="receiptSubmitState() === 'uploading' || receiptSubmitState() === 'finalizing'"
+              (click)="submitReceipt()"
+            >
+              {{ receiptMessage() ? 'Retry save' : 'Save receipt' }}
+            </button>
+            <p class="durable-note">We only say saved after every photo is durably verified.</p>
+          </article>
+        }
+
+        <input #cameraInput class="sr-only" type="file" accept="image/*" capture="environment" multiple (change)="addReceiptPhotos($event)" />
+        <input #libraryInput class="sr-only" type="file" accept="image/*" multiple (change)="addReceiptPhotos($event)" />
+
+        @if (receiptMessage()) {
+          <div class="receipt-message" [class.success]="receiptSubmitState() === 'saved'" role="status">{{ receiptMessage() }}</div>
+        }
+
+        @if (receiptDataState() === 'authentication') {
+          <button class="receipt-connect" type="button" (click)="signInForReceipts()">Sign in to receipt history</button>
+        }
+
+        <section class="receipt-activity" aria-labelledby="receipt-activity-heading">
+          <div class="section-title-row">
+            <div>
+              <p class="section-kicker">Your data</p>
+              <h2 id="receipt-activity-heading">Recent receipts</h2>
+            </div>
+            @if (receiptDataState() === 'ready') { <span class="receipt-live"><i></i> Live</span> }
+          </div>
+
+          @if (receiptDataState() === 'loading') {
+            <div class="receipt-empty">Checking your receipt service…</div>
+          } @else if (receiptDataState() === 'configuration') {
+            <div class="receipt-empty"><strong>Connection not loaded</strong><span>This local preview needs the private receipt API runtime configuration.</span></div>
+          } @else if (receiptDataState() === 'error') {
+            <div class="receipt-empty"><strong>Could not refresh</strong><span>Your receipt system is unchanged. Try again when connected.</span></div>
+          } @else if (receiptDataState() === 'ready' && recentReceipts().length === 0) {
+            <div class="receipt-empty"><strong>No receipts yet</strong><span>Your first acknowledged receipt will appear here.</span></div>
+          } @else {
+            <div class="activity-list receipt-list">
+              @for (receipt of recentReceipts(); track receipt.receipt_id) {
+                <article class="activity-row">
+                  <span class="merchant-mark" data-category="shopping">{{ receiptMerchant(receipt).slice(0, 1) }}</span>
+                  <span class="activity-copy">
+                    <strong>{{ receiptMerchant(receipt) }}</strong>
+                    <span>{{ formatReceiptTime(receipt.acknowledged_at || receipt.created_at) }}</span>
+                  </span>
+                  <span class="activity-value">
+                    <strong>{{ receiptAmount(receipt) }}</strong>
+                    <span class="receipt-status" [attr.data-status]="receiptStatus(receipt)">{{ receiptStatus(receipt) }}</span>
+                  </span>
+                </article>
+              }
+            </div>
+          }
         </section>
       </section>
     }
@@ -238,6 +365,10 @@
     <button type="button" [class.active]="currentView() === 'activity'" (click)="setView('activity')">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V9m5 10V5m6 14v-7m5 7V3"/></svg>
       <span>Activity</span>
+    </button>
+    <button class="capture-nav" type="button" [class.active]="currentView() === 'capture'" (click)="setView('capture')">
+      <span class="capture-nav-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2h7.2l1.4 2h3v10H4v-10Zm8 7a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5Z"/></svg></span>
+      <span>Capture</span>
     </button>
     <button type="button" [class.active]="currentView() === 'reflect'" (click)="setView('reflect')">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l3 2m4-10v5h-5"/></svg>

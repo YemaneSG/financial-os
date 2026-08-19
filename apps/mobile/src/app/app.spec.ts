@@ -35,6 +35,21 @@ describe('App', () => {
     expect((fixture.nativeElement as HTMLElement).textContent).toContain('No bank account is connected');
   });
 
+  it('opens a premium receipt capture screen with an honest connection boundary', async () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance;
+
+    app.setView('capture');
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('h1')?.textContent).toContain('Save the evidence');
+    expect(compiled.textContent).toContain('Photograph your receipt');
+    expect(compiled.textContent).toContain('Connection not loaded');
+    expect(compiled.textContent).toContain('Recent receipts');
+  });
+
   it('records, skips, and undoes reflection evidence without treating skip as a label', () => {
     const fixture = TestBed.createComponent(App);
     const app = fixture.componentInstance;

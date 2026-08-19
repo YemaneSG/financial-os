@@ -40,7 +40,7 @@ and consumes receipt evidence through a stable read-only API adapter.
 | PM-0B — Native build and return proof | Current iOS and Android builds complete safe Hosted Link return on the approved targets | Xcode 26, real iPhone, Android SDK/emulator, and callback privacy evidence |
 | PM-1A — Synthetic product experience | The owner can navigate Home, Activity, and Reflect and complete an accessible synthetic reflection session | Explicit owner timebox authorization; does not waive PM-0B or complete PM-1 |
 | PM-1 — Installable shell and activity | The owner installs the Angular/Capacitor app, connects Plaid Sandbox, and sees deterministic transaction activity and sync health | PM-0 evidence plus CI |
-| PM-2 — Receipt adapter | Existing receipt evidence appears read-only without copying private evidence into Supabase | Frozen receipt contract remains unchanged |
+| PM-2 — Receipt adapter and capture | The owner captures through the frozen receipt API and sees existing receipt evidence/status without copying private evidence into Supabase | Frozen receipt contract and durability behavior remain unchanged; exact client origins and real-device capture pass |
 | PM-3 — Deterministic matching | The owner confirms, rejects, or leaves match candidates unresolved without losing decisions on regeneration | Exact-money and provenance tests |
 | PM-4 — Reflection | The owner completes accessible, editable, selection-aware reflection sessions and builds a durable personal-value dataset | Representative exposure and missing-evidence tests |
 | PM-5 — Owner live acceptance | Authorized Plaid Trial/live history syncs idempotently with backup, restore, disconnect, export, and deletion evidence | Gate D and explicit real-data authority |

@@ -3,7 +3,7 @@
 **Snapshot:** August 16, 2026
 **Owner:** Yemane
 **Operating lead:** Codex
-**Phase:** PM-0A complete; PM-0B blocked; PM-1A synthetic experience implemented
+**Phase:** PM-0A complete; PM-0B blocked; PM-1A synthetic experience implemented; premium receipt adapter in local verification
 **Working branch:** `codex/premium-mobile-bootstrap`
 **Implementation base:** `origin/main` at `94ba2c4`
 **Operating receipt collector:** Unchanged and continuing independently
@@ -92,6 +92,13 @@ has a real synthetic Home, Activity, and Reflect product experience.
   completion, and immediate undo behavior
 - Verified all three screens at a 390 × 844 viewport; mobile lint, type checking,
   19 tests, production build, credential scan, and private-data scan pass
+- Owner reprioritized premium receipt capture and a visible receipt-data/status
+  surface under a 30-minute bounded implementation packet
+- Added a premium Capture screen, ordered multi-photo/HEIC draft handling, the
+  frozen create/direct-upload/finalize adapter, and recent receipt status states
+- Verified the empty and synthetic-photo draft experiences at 390 × 844;
+  mobile lint, type checking, 23 tests, production build, bundle scan, and
+  private-data scan pass
 
 ## In progress
 
@@ -99,6 +106,8 @@ has a real synthetic Home, Activity, and Reflect product experience.
   native run received the callback but rejected it under local policy
 - Owner-controlled HTTPS Universal/App Link selection and provider association
 - Real-iPhone and Android-emulator Hosted Link return verification
+- Private runtime injection, exact premium-client origin/CORS authorization, and
+  authenticated real receipt API acceptance for the premium capture adapter
 
 ## Blockers and permissions
 

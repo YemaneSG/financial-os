@@ -35,6 +35,12 @@ The existing receipt collector remains operational if the premium app or
 Supabase fails. No premium-mobile execution packet may change a frozen receipt
 contract without the existing delta protocol.
 
+An owner-approved receipt-adapter packet may call the existing client-independent
+capture contract (create, direct signed upload, and finalize) as well as its read
+routes. This adds another contract consumer; it does not move receipt ownership,
+duplicate evidence into Supabase, or authorize receipt-service implementation
+changes.
+
 ## 3. Identity and authorization
 
 Firebase remains the identity authority unless PM-0A disproves the integration.

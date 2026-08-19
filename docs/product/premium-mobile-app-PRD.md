@@ -28,7 +28,9 @@ The working receipt collector remains an independent production system.
 - The new application does not replace it, migrate it, or dual-write its data.
 - The new application consumes authorized receipt data through a stable API or
   adapter boundary.
-- Receipt capture can remain in the existing collector during this release.
+- Receipt capture may remain in the existing collector, but the owner-approved
+  premium adapter may also consume the existing client-independent
+  create/upload/finalize contract without changing receipt ownership or storage.
 
 ## 3. Primary user and distribution
 

@@ -3,9 +3,10 @@
 This directory is the isolated Angular/Capacitor application for the premium
 mobile product track.
 
-PM-0 uses synthetic Firebase identities and Plaid Sandbox data only. It does
-not call or modify the operating receipt service, connect a real bank, exchange
-a Plaid public token, or persist private financial data.
+PM-0 uses synthetic Firebase identities and Plaid Sandbox data only. The later
+owner-approved receipt-adapter slice may call the existing owner-authenticated
+receipt API without modifying that service or copying receipt evidence into
+Supabase. It does not connect a real bank or exchange a Plaid public token.
 
 ## Local checks
 
@@ -22,9 +23,13 @@ iPhone, and an Android SDK/emulator before native evidence can pass.
 
 ## Runtime configuration
 
-Firebase and Supabase public client configuration is injected privately at
+Firebase, Supabase, and the existing receipt API origin are injected privately at
 runtime through `__FINANCIAL_OS_PREMIUM_CONFIG__`. No real project identifier or
 credential belongs in source, tests, screenshots, logs, or CI artifacts.
+
+The receipt adapter remains unavailable when `receiptApi.baseUrl` is absent. The
+UI reports that boundary directly rather than displaying synthetic receipts as
+live data.
 
 ## Native return boundary
 

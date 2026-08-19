@@ -9,6 +9,9 @@ export interface PremiumMobileRuntimeConfig {
     readonly publishableKey: string;
     readonly url: string;
   };
+  readonly receiptApi?: {
+    readonly baseUrl: string;
+  };
 }
 
 declare global {
@@ -24,4 +27,8 @@ export function readRuntimeConfig(): PremiumMobileRuntimeConfig {
   }
 
   return config;
+}
+
+export function tryReadRuntimeConfig(): PremiumMobileRuntimeConfig | null {
+  return globalThis.__FINANCIAL_OS_PREMIUM_CONFIG__ ?? null;
 }
