@@ -18,6 +18,9 @@ data/private/
 *.receipt.json
 *.statement.csv
 *.statement.pdf
+
+# ── Local-only cloud backups (never commit — may contain real DB/evidence) ────
+/backups/
 fixtures/private/
 
 # ── Claude Code local state ────────────────────────────────────────────────────
