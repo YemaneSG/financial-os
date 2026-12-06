@@ -56,7 +56,7 @@ When a bounded, owner-approved execution packet or explicit session objective is
 
 When no bounded packet or explicit objective is supplied:
 
-1. Read `docs/open-items.md` (offer to create if absent).
+1. Read `docs/product/open-items-and-decisions.md` (offer to create if absent).
 2. Print a brief: blockers / open decisions / ready items.
 3. Ask: "What is the goal for this session?" Wait for the answer.
 4. Do not start implementing until the goal is confirmed.

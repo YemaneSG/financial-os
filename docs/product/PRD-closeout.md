@@ -1,5 +1,10 @@
 # Financial OS — Initial PRD Closeout
 
+> **Status: Historical.** This document captures the one-time closeout that
+> approved the initial product baseline on 2026-08-12. It is not the current
+> source of truth. The living PRD is `PRD.md`; the ongoing decision register
+> is `open-items-and-decisions.md`.
+
 **Date:** August 12, 2026  
 **Decision:** Approved product baseline  
 **Owner:** Yemane
